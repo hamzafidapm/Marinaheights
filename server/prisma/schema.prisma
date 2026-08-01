@@ -1,0 +1,95 @@
+// Marina Heights — auth backend
+// Postgres + Prisma. Run: npx prisma migrate dev --name init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  AGENT
+}
+
+// Minimal for now — just enough for the availability cross-check rule.
+// The full Bookings API (validation rules, status transitions, etc.) is a separate task.
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         Role     @default(CUSTOMER)
+  phone        String?
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  properties    Property[]     @relation("AgentProperties")
+  availability  Availability[]
+  agentBookings Booking[]      @relation("AgentBookings")
+  bookings      Booking[]      @relation("CustomerBookings")
+
+  @@map("users")
+}
+
+model Property {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  price       Decimal  @db.Decimal(14, 2)
+  location    String
+  type        String
+  bedrooms    Int      @default(0)
+  bathrooms   Int      @default(0)
+  sqft        Int
+  images      String[]
+  tourUrl     String?  @map("tour_url")
+  agentId     String   @map("agent_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  agent    User      @relation("AgentProperties", fields: [agentId], references: [id])
+  bookings Booking[]
+
+  @@index([location, type, price])
+  @@map("properties")
+}
+
+model Availability {
+  id        String   @id @default(cuid())
+  agentId   String   @map("agent_id")
+  date      DateTime @db.Date
+  timeSlots String[] @map("time_slots")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  agent User @relation(fields: [agentId], references: [id])
+
+  @@unique([agentId, date])
+  @@map("availability")
+}
+
+model Booking {
+  id         String        @id @default(cuid())
+  agentId    String        @map("agent_id")
+  propertyId String        @map("property_id")
+  userId     String        @map("user_id")
+  date       DateTime      @db.Date
+  timeSlot   String        @map("time_slot")
+  status     BookingStatus @default(PENDING)
+  createdAt  DateTime      @default(now()) @map("created_at")
+
+  agent    User     @relation("AgentBookings", fields: [agentId], references: [id])
+  user     User     @relation("CustomerBookings", fields: [userId], references: [id])
+  property Property @relation(fields: [propertyId], references: [id])
+
+  @@index([agentId, date])
+  @@map("bookings")
+}
