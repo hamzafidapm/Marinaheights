@@ -11,10 +11,17 @@ function signToken(user) {
 }
 
 function cookieOptions() {
+  const isProd = process.env.NODE_ENV === 'production';
   return {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    secure: isProd,
+    // Frontend and backend are on different domains in production (e.g. a
+    // Vercel/Netlify frontend + Railway backend), which makes every API call
+    // a cross-site request. SameSite=Lax cookies are not sent on cross-site
+    // fetch/XHR (only on top-level navigations), so the cookie would silently
+    // stop reaching the server after login. SameSite=None (requires Secure)
+    // is needed cross-site; Lax is kept for local dev where both run on localhost.
+    sameSite: isProd ? 'none' : 'lax',
   };
 }
 

@@ -5,6 +5,7 @@ const cookieParser = require('cookie-parser');
 const authRoutes = require('./routes/auth');
 const propertiesRoutes = require('./routes/properties');
 const availabilityRoutes = require('./routes/availability');
+const bookingsRoutes = require('./routes/bookings');
 
 const app = express();
 
@@ -15,6 +16,7 @@ app.use(cookieParser());
 app.use('/api/auth', authRoutes);
 app.use('/api/properties', propertiesRoutes);
 app.use('/api/availability', availabilityRoutes);
+app.use('/api/bookings', bookingsRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Not found' });
