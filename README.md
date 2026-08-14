@@ -1,25 +1,88 @@
-# CODING AGENTS: READ THIS FIRST
+<h1 align="center">🏙️ Marina Heights</h1>
+<p align="center">A UAE real estate platform for booking virtual property tours — full-stack app with a custom backend and PostgreSQL database.</p>
 
-This is a **handoff bundle** from Claude Design (claude.ai/design).
+<p align="center">
+  <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white" />
+  <img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" />
+</p>
 
-A user mocked up designs in HTML/CSS/JS using an AI design tool, then exported this bundle so a coding agent can implement the designs for real.
+<!-- 📸 Add a screenshot or GIF of the property listing / booking flow here -->
+<!-- ![Marina Heights Screenshot](./screenshot.png) -->
 
-## What you should do — IMPORTANT
+---
 
-**Read the chat transcripts first.** There are 1 chat transcript(s) in `chats/`. The transcripts show the full back-and-forth between the user and the design assistant — they tell you **what the user actually wants** and **where they landed** after iterating. Don't skip them. The final HTML files are the output, but the chat is where the intent lives.
+## 🚀 Live Demo
+🔗 [marinaheights.vercel.app](https://marinaheights.vercel.app)  
 
-**Read `project/Marina Heights.dc.html` in full.** The user had this file open when they triggered the handoff, so it's almost certainly the primary design they want built. Read it top to bottom — don't skim. Then **follow its imports**: open every file it pulls in (shared components, CSS, scripts) so you understand how the pieces fit together before you start implementing.
+---
 
-**If anything is ambiguous, ask the user to confirm before you start implementing.** It's much cheaper to clarify scope up front than to build the wrong thing.
+## ✨ Features
 
-## About the design files
+- 🏘️ Browse UAE real estate listings with detailed property info
+- 🎥 Book virtual property tours
+- 📅 Booking management system
+- 🔍 Search and filter properties
+- 📱 Responsive design for mobile and desktop
 
-The design medium is **HTML/CSS/JS** — these are prototypes, not production code. Your job is to **recreate them pixel-perfectly** in whatever technology makes sense for the target codebase (React, Vue, native, whatever fits). Match the visual output; don't copy the prototype's internal structure unless it happens to fit.
+---
 
-**Don't render these files in a browser or take screenshots unless the user asks you to.** Everything you need — dimensions, colors, layout rules — is spelled out in the source. Read the HTML and CSS directly; a screenshot won't tell you anything they don't.
+## 🛠️ Tech Stack
 
-## Bundle contents
+| Layer | Technology |
+|---|---|
+| Frontend | React + Vite |
+| Backend | Node.js + Express |
+| Database | PostgreSQL |
+| ORM | Prisma |
+| Backend Hosting | Railway |
+| Frontend Hosting | Vercel |
 
-- `README.md` — this file
-- `chats/` — conversation transcripts (read these!)
-- `project/` — the `Virtual tour booking system prototype` project files (HTML prototypes, assets, components)
+---
+
+## 📦 Getting Started
+
+```bash
+# Clone the repo
+git clone https://github.com/hamzafidapm/marina-heights.git
+cd marina-heights
+
+# Install dependencies for frontend and backend
+npm install
+
+# Set up environment variables
+cp .env.example .env
+# Fill in your PostgreSQL connection string
+
+# Run Prisma migrations
+npx prisma generate
+npx prisma migrate dev
+
+# Start the backend
+npm run server
+
+# In a separate terminal, start the frontend
+npm run dev
+```
+
+---
+
+## 🔑 Environment Variables
+
+```env
+DATABASE_URL=
+PORT=
+CORS_ORIGIN=
+```
+
+---
+
+## 📄 License
+
+This project is for portfolio purposes.
+
+---
+
+<p align="center">Built by <a href="https://instagram.com/vibewith.hamzah">Hamza Fida</a> — Full-stack developer</p>
